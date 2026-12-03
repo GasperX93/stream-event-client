@@ -48,7 +48,7 @@ Words used here, such as slot, marker, ladder and part, are explained in
   - An upcoming stream whose start is still ahead offers Add to Calendar: Google Calendar, Outlook.com, Office 365,
     Yahoo Calendar and an iCalendar file. Each is made in the page from the entry: the title, the start, an end an hour
     later since the catalog names none, the description with the places to watch, and the stream's page as the
-    location (`AddToCalendar/calendarEvent.ts`).
+    location (`AddToCalendar/calendarEvent.ts`). Escape closes the list and puts focus back on its button.
   - The clock is read every 30 seconds, so a page left open moves its countdown and its feature on. A read from a
     newer feed slot replaces the list whatever changed in it, so an entry edited, unpublished or gone live in place
     shows on an open page without a reload.

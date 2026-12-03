@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { createElement } from 'react';
+import { act, createElement } from 'react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -135,6 +135,19 @@ describe('the browse page list', () => {
     errors.mockRestore();
     expect(links('X')).toHaveLength(2);
     expect(logged).not.toMatch(/same key/);
+  });
+
+  it('puts focus back on Add to Calendar when Escape closes its menu', () => {
+    showList([entry(1, STREAM_STATUS_SCHEDULED, { title: 'Next talk', scheduledStartTime: '2026-11-05T15:30:00Z' })]);
+    click(button(/^Add to Calendar/));
+    act(() => links('Google Calendar')[0].focus());
+
+    act(() => {
+      document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    });
+
+    expect(links('Google Calendar')).toHaveLength(0);
+    expect(document.activeElement).toBe(button(/^Add to Calendar/));
   });
 
   it('lays out the featured description as the cards do: the agenda as a list under its heading', () => {

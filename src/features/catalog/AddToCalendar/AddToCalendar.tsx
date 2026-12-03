@@ -31,6 +31,7 @@ function watchUrl(stream: Pick<Stream, 'mediatype' | 'owner' | 'topic'>): string
 export function AddToCalendar({ stream, now }: { stream: Stream; now: number }) {
   const [isOpen, setIsOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
 
   useEffect(() => {
@@ -39,7 +40,10 @@ export function AddToCalendar({ stream, now }: { stream: Stream; now: number }) 
       if (!wrapRef.current?.contains(event.target as Node)) setIsOpen(false);
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsOpen(false);
+      if (event.key !== 'Escape') return;
+      // Focus on a calendar would be lost with the menu. Focus elsewhere on the page stays where it is.
+      if (wrapRef.current?.contains(document.activeElement)) buttonRef.current?.focus();
+      setIsOpen(false);
     };
     document.addEventListener('pointerdown', closeOutside);
     document.addEventListener('keydown', closeOnEscape);
@@ -65,6 +69,7 @@ export function AddToCalendar({ stream, now }: { stream: Stream; now: number }) 
   return (
     <div className="add-to-calendar" ref={wrapRef}>
       <button
+        ref={buttonRef}
         type="button"
         className="add-to-calendar-button"
         aria-expanded={isOpen}
