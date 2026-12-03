@@ -9,6 +9,12 @@ describe('the links a stream shows', () => {
     ]);
   });
 
+  it('keeps an address as a browser reads it on its own, so one without both slashes still opens its site', () => {
+    expect(shownLinks([{ label: 'X', href: 'https:x.com/example' }])).toEqual([
+      { label: 'X', href: 'https://x.com/example' },
+    ]);
+  });
+
   it('reads anything that is not a list as no links', () => {
     for (const value of [undefined, null, 'https://x.com', { label: 'X', href: 'https://x.com' }, 7]) {
       expect(shownLinks(value)).toEqual([]);

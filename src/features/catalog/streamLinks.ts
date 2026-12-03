@@ -7,11 +7,17 @@ export interface StreamLink {
 /** As many as the admin layer lets a stream carry. More than that is not something a card has room for. */
 const MAX_LINKS = 4;
 
-function isHttps(href: string): boolean {
+/**
+ * The address as it reads on its own, or null when it is not https. The parsed form is what is kept:
+ * `https:host/path` reads as `https://host/path` here, but a link to it written as it stands would open a
+ * path on this page's own site, such as the gateway's.
+ */
+function httpsAddress(href: string): string | null {
   try {
-    return new URL(href).protocol === 'https:';
+    const url = new URL(href);
+    return url.protocol === 'https:' ? url.href : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -29,8 +35,9 @@ export function shownLinks(links: unknown): StreamLink[] {
     if (typeof link !== 'object' || link === null) continue;
     const { label, href } = link as { label?: unknown; href?: unknown };
     if (typeof label !== 'string' || typeof href !== 'string') continue;
-    if (label.trim() === '' || !isHttps(href.trim())) continue;
-    shown.push({ label: label.trim(), href: href.trim() });
+    const address = httpsAddress(href.trim());
+    if (label.trim() === '' || address === null) continue;
+    shown.push({ label: label.trim(), href: address });
     if (shown.length === MAX_LINKS) break;
   }
   return shown;

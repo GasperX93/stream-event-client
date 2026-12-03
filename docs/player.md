@@ -40,7 +40,9 @@ Words used here, such as slot, marker, ladder and part, are explained in
     agenda's heading (`StreamCard/streamDescription.ts`, `StreamCard/CardDescription.tsx`).
   - Under the call to watch, a stream shows the links its entry carries, such as "X" and "YouTube", side by side in
     one row. Only the admin layer writes `links`, a list of `{ label, href }`. The page shows four at most, and leaves
-    out any whose address is not https (`streamLinks.ts`). A link to X, YouTube or Twitch carries that site's icon.
+    out any whose address is not https (`streamLinks.ts`). It links to each address as it reads on its own, so
+    `https:host/path` opens `https://host/path`, not a path on the page's own site. A link to X, YouTube or Twitch
+    carries that site's icon.
     They are outlined in a neutral colour, so the call to watch here is the one that stands out: it carries the Swarm
     mark and names Swarm, "Watch on Swarm & chat" for a live or upcoming stream and "Watch on Swarm" for a recording.
   - An upcoming stream whose start is still ahead offers Add to Calendar: Google Calendar, Outlook.com, Office 365,
