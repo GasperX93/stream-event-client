@@ -125,6 +125,18 @@ describe('the browse page list', () => {
     expect(links('Apple / iCal (.ics)')[0].download).toBe('next-talk.ics');
   });
 
+  it('shows two links that are the same as two, without React taking one for the other', () => {
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const link = { label: 'X', href: 'https://x.com/example' };
+
+    showList([entry(1, STREAM_STATUS_SCHEDULED, { scheduledStartTime: '2026-11-05T15:30:00Z', links: [link, link] })]);
+
+    const logged = errors.mock.calls.flat().join('\n');
+    errors.mockRestore();
+    expect(links('X')).toHaveLength(2);
+    expect(logged).not.toMatch(/same key/);
+  });
+
   it('lays out the featured description as the cards do: the agenda as a list under its heading', () => {
     showList([
       entry(1, STREAM_STATUS_SCHEDULED, {

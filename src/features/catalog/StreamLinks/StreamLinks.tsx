@@ -32,10 +32,11 @@ export function StreamLinks({ links }: { links: unknown }) {
 
   return (
     <ul className="stream-links">
-      {shown.map(({ label, href }) => {
+      {/* By place: an entry can carry the same link twice, and the row is only read. */}
+      {shown.map(({ label, href }, index) => {
         const icon = iconFor(href);
         return (
-          <li key={`${label} ${href}`}>
+          <li key={index}>
             <a className="stream-link" href={href} target="_blank" rel="noreferrer">
               {icon && <LinkIcon url={icon} />}
               <span className="stream-link-label">{label}</span>
