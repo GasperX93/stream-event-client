@@ -60,6 +60,19 @@ describe('a stream as a calendar entry', () => {
     }
   });
 
+  it('writes both Outlooks’ links as the ones known to open the new-event form, with spaces any decoder reads', () => {
+    for (const make of [outlookComUrl, office365Url]) {
+      const href = make(event);
+      const url = new URL(href);
+      expect(url.searchParams.get('path')).toBe('/calendar/action/compose');
+      expect(url.searchParams.get('rru')).toBe('addevent');
+      expect(url.searchParams.get('body')).toBe(event.description);
+      expect(url.searchParams.get('location')).toBe(WATCH);
+      // A `+` is a space only to a form decoder; `%20` is one to every decoder.
+      expect(href).not.toContain('+');
+    }
+  });
+
   it('gives Yahoo the entry in its own field names', () => {
     const url = new URL(yahooCalendarUrl(event));
     expect(url.searchParams.get('v')).toBe('60');

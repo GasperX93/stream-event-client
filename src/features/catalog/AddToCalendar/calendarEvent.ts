@@ -60,14 +60,25 @@ export function googleCalendarUrl(event: CalendarEvent): string {
   });
 }
 
+/**
+ * Outlook's new-event form, written as the links known to open it write it: with `path` and `rru`, and
+ * every space as `%20`. `URLSearchParams` writes a space as `+`, which only a form decoder reads as one,
+ * and Outlook documents neither its fields nor how it decodes them.
+ */
 function outlookUrl(host: string, event: CalendarEvent): string {
-  return withQuery(`https://${host}/calendar/0/deeplink/compose`, {
+  const fields: Record<string, string> = {
+    path: '/calendar/action/compose',
+    rru: 'addevent',
     subject: event.title,
     startdt: isoUtc(event.startMs),
     enddt: isoUtc(event.endMs),
     body: event.description,
     location: event.location,
-  });
+  };
+  const query = Object.entries(fields)
+    .map(([name, value]) => `${name}=${encodeURIComponent(value)}`)
+    .join('&');
+  return `https://${host}/calendar/0/deeplink/compose?${query}`;
 }
 
 export function outlookComUrl(event: CalendarEvent): string {
